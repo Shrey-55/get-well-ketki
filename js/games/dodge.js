@@ -121,7 +121,9 @@ App.Games.dodge = (function () {
     function drawToken(o) {
       const R = pr();
       ctx.save(); ctx.translate(o.x, o.y); ctx.rotate(Math.sin(o.spin) * 0.3);
-      ctx.font = `${R * 1.5}px serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.globalAlpha = 1; ctx.fillStyle = '#000';
+      ctx.font = `${R * 1.5}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(o.type === 'kisses' ? '💋' : o.type === 'hugs' ? '🤗' : '🌸', 0, 0);
       ctx.restore();
     }
