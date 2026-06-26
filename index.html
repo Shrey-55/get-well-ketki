@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#ffd6e8" />
+<title>Get Well Soon, Cutie 🦷💕</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app">
+
+  <!-- floating hearts background -->
+  <div id="bg-hearts" aria-hidden="true"></div>
+
+  <!-- top bar: love bank counters -->
+  <header id="topbar">
+    <button class="counter" id="counter-kisses" title="Kisses">💋 <span data-bank="kisses">0</span></button>
+    <button class="counter" id="counter-hugs" title="Hugs">🤗 <span data-bank="hugs">0</span></button>
+    <button class="counter" id="counter-flowers" title="Flower points">🌸 <span data-bank="flowerPoints">0</span></button>
+  </header>
+
+  <!-- ===== HOME ===== -->
+  <section class="screen active" id="screen-home">
+    <div class="home-inner">
+      <div class="home-tooth">🦷</div>
+      <h1 class="title">Get Well Soon,<br><span class="title-name">Ketki</span> 💕</h1>
+      <p class="subtitle">A little game to chase the pain away.<br>Throw some injections. Earn some love. 💋🤗💐</p>
+      <div class="menu">
+        <button class="game-btn g1" data-game="injection">
+          <span class="game-emoji">💉</span>
+          <span class="game-text"><b>Injection Throw</b><small>Get those dentists back</small></span>
+        </button>
+        <button class="game-btn g2" data-game="dodge">
+          <span class="game-emoji">🦿</span>
+          <span class="game-text"><b>Drill Dodge</b><small>Dodge the drills, catch the love</small></span>
+        </button>
+        <button class="game-btn g3" data-game="boss">
+          <span class="game-emoji">😈</span>
+          <span class="game-text"><b>Boss Dentist</b><small>Take down the big bad dentist</small></span>
+        </button>
+        <button class="game-btn bank" data-screen="bank">
+          <span class="game-emoji">💝</span>
+          <span class="game-text"><b>My Love Bank</b><small>Redeem your kisses, hugs &amp; flowers</small></span>
+        </button>
+      </div>
+      <p class="from-shrey">made with all my love, from Shrey 🫶</p>
+      <button id="sound-toggle" title="Toggle sound">🔊</button>
+    </div>
+  </section>
+
+  <!-- ===== GAME PLAY ===== -->
+  <section class="screen" id="screen-game">
+    <div class="game-hud">
+      <button class="hud-back" data-screen="home">‹ Home</button>
+      <div class="hud-title" id="hud-title">Game</div>
+      <div class="hud-stat" id="hud-stat"></div>
+    </div>
+    <div id="game-stage">
+      <canvas id="game-canvas"></canvas>
+      <div id="game-overlay"></div>
+    </div>
+  </section>
+
+  <!-- ===== LOVE BANK ===== -->
+  <section class="screen" id="screen-bank">
+    <div class="bank-inner">
+      <button class="hud-back back-float" data-screen="home">‹ Home</button>
+      <h2 class="bank-title">💝 Your Love Bank 💝</h2>
+      <p class="bank-sub">Everything you earn is real, cutie-patootie. Show Shrey to redeem. 🫶</p>
+      <div id="bank-cards"></div>
+      <div class="bank-flowergarden" id="flower-garden"></div>
+      <button class="reset-btn" id="reset-btn">start fresh</button>
+    </div>
+  </section>
+
+  <!-- ===== REWARD / RESULT MODAL ===== -->
+  <div id="modal" class="modal-hidden">
+    <div class="modal-card">
+      <div class="modal-emoji" id="modal-emoji">💖</div>
+      <h2 id="modal-title">Yay!</h2>
+      <p id="modal-msg">You did amazing.</p>
+      <div id="modal-rewards"></div>
+      <div class="modal-btns">
+        <button id="modal-again">Play again</button>
+        <button id="modal-home" class="ghost">Home</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="js/audio.js"></script>
+<script src="js/state.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/games/injection.js"></script>
+<script src="js/games/dodge.js"></script>
+<script src="js/games/boss.js"></script>
+<script src="js/hub.js"></script>
+</body>
+</html>
